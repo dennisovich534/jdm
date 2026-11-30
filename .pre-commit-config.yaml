@@ -32,7 +32,7 @@ repos:
         pass_filenames: false
       - id: jac-test
         name: jac test
-        entry: jac test .
+        entry: jac test -d .
         language: system
         files: \.(jac|toml)$
         pass_filenames: false
