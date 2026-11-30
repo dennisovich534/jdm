@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest something JDM should do
+labels: ["type/feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like JDM to do?

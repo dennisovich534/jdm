@@ -1,0 +1,31 @@
+[project]
+name = "jdm"
+version = "0.1.0"
+description = "JDM: a Linux download manager built on the Jaseci stack"
+license = "MIT"
+jac-version = "==0.40.2"
+default-app = "daemon"
+
+[dependencies]
+
+[dev-dependencies]
+[dev-dependencies.pypi]
+watchdog = ">=3.0.0"
+
+[apps.daemon]
+kind = "service"
+entry-point = "apps.daemon.main"
+
+[apps.cli]
+kind = "cli"
+entry-point = "apps.cli.main"
+
+[apps.desktop]
+kind = "desktop"
+entry-point = "apps.desktop.main"
+
+[apps.desktop.dependencies.npm]
+jac-client-node = "1.0.7"
+
+[apps.desktop.dependencies.npm.dev]
+"@jac-client/dev-deps" = "1.0.0"

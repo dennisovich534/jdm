@@ -1,0 +1,38 @@
+# Same checks as CI, run before each commit: `pre-commit install`
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, main]
+  - repo: local
+    hooks:
+      - id: jac-fmt
+        name: jac fmt --check
+        entry: jac fmt --check
+        language: system
+        files: \.jac$
+      - id: jac-check
+        name: jac check
+        entry: jac check .
+        language: system
+        files: \.(jac|toml)$
+        pass_filenames: false
+      - id: jac-lint
+        name: jac lint
+        entry: scripts/jac_lint.sh
+        language: system
+        files: \.jac$
+        pass_filenames: false
+      - id: jac-test
+        name: jac test
+        entry: jac test .
+        language: system
+        files: \.(jac|toml)$
+        pass_filenames: false

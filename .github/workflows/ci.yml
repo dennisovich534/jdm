@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep in step with [project] jac-version in jac.toml. Upgrades land in their own PR.
+  JAC_VERSION: "0.40.2"
+
+jobs:
+  jac:
+    name: Format, check, lint, test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the pinned Jac binary (checksum verified)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/jac" && cd "$RUNNER_TEMP/jac"
+          asset="jac-${JAC_VERSION}-linux-x86_64"
+          base="https://github.com/jaseci-labs/jac/releases/download/v${JAC_VERSION}"
+          curl -fsSLO "$base/$asset"
+          curl -fsSLO "$base/$asset.sha256"
+          sha256sum -c "$asset.sha256"
+          install -m 755 "$asset" /usr/local/bin/jac
+          # The first run unpacks the runtime and prints to stdout (JI-011); do it here, once.
+          jac --version > /dev/null
+          jac --version
+
+      - name: Install dependencies (exactly what jac.lock says)
+        run: jac install --frozen
+
+      - name: Format
+        run: jac fmt . --check
+
+      - name: Type check
+        run: jac check .
+
+      - name: Lint
+        run: scripts/jac_lint.sh
+
+      - name: Test
+        # `jac test .`, not bare `jac test`: in a workspace the bare form runs only the default app's tests.
+        run: jac test .
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,13 @@
+# Jac build state, local overrides and caches
+.jac/
+jac.local.toml
+__pycache__/
+
+# Client and packaging output
+node_modules/
+dist/
+
+# Secrets never go in the repo
+.env
+.env.*
+!.env.example
