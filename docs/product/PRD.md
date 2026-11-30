@@ -103,8 +103,10 @@ features; anything that bypasses DRM.
 - **Browser stores:** the Chrome Web Store may reject YouTube downloading. The media overlay will be
   opt-in, with Firefox first. Check the current policy before submitting.
 
-## 8. Open questions
+## 8. Decisions
 
-- Which distributions does the beta target first? Proposed: Ubuntu LTS, Fedora, Arch.
-- Is a Flatpak-only beta acceptable, given that native messaging from sandboxed browsers needs extra
-  work (Phase 6)?
+- **Beta distributions (decided 2026-11-30):** Ubuntu LTS, Fedora and Arch first.
+- **Beta packages (decided 2026-11-30):** not Flatpak-only. The beta ships a Flatpak
+  plus native packages (`.deb` for Ubuntu, `.rpm` for Fedora, an AUR package for Arch), so a tester
+  whose browser hand-off fails in the sandbox can switch to a native install. Phase 6 confirms which
+  browser setups work with the Flatpak.
