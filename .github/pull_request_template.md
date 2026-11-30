@@ -10,5 +10,5 @@
 
 ## Checklist
 
-- [ ] `jac fmt . --check`, `jac check .` and `jac test .` pass locally
+- [ ] `jac fmt . --check`, `jac check .` and `jac test -d .` pass locally
 - [ ] Docs or ADR updated if a decision changed
