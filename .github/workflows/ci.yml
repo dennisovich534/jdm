@@ -51,8 +51,8 @@ jobs:
         run: scripts/jac_lint.sh
 
       - name: Test
-        # `jac test .`, not bare `jac test`: in a workspace the bare form runs only the default app's tests.
-        run: jac test .
+        # `-d .`: bare `jac test` runs only the default app's entry module, and a positional `.` collects only annexes (JI-064).
+        run: jac test -d .
 
   secrets:
     name: Secret scan

@@ -4,7 +4,7 @@
 
 1. Install Jac 0.40.2 (the version pinned in `jac.toml`).
 2. `jac install`
-3. `jac check . && jac test .`
+3. `jac check . && jac test -d .`
 4. Optional: `pre-commit install` to run the same checks before each commit.
 
 The desktop app needs WebKitGTK; `jac setup --toolchain desktop` installs its build dependencies.
@@ -24,12 +24,12 @@ breaks client and desktop builds. Swap in bun's baseline build inside the Jac ru
 ```bash
 jac fmt . --check   # formatting
 jac check .         # types and placement
-jac test .          # all tests
+jac test -d .          # all tests
 ```
 
 Three Jac traps worth knowing:
 
-- **Run `jac test .`, not bare `jac test`.** In a workspace, bare `jac test` runs only the default app's tests and silently skips the others.
+- **Run `jac test -d .`, not bare `jac test` or `jac test .`.** In a workspace, bare `jac test` (and `jac test <app>`) runs only an app's entry module and its annex, silently skipping the rest; `jac test .` collects only `.test.jac` annexes, so standalone test files such as the canaries are skipped (JI-064).
 - **Never run `jac fmt --lintfix`**, even though `jac fmt --check` suggests it: it can delete statements (JI-029). Use plain `jac fmt <files>` and read the diff.
 - **Never name a test file `test_*.jac`.** Put tests in a `<module>.test.jac` annex beside the module.
 

@@ -37,7 +37,7 @@ Needs Linux x86_64 and [Jac 0.40.2](https://github.com/jaseci-labs/jac/releases/
 ```bash
 jac install          # Python and npm dependencies, from jac.lock
 jac check .          # type-check every app
-jac test .           # every app's tests (note the dot; see CONTRIBUTING.md)
+jac test -d .        # every test in every app (CONTRIBUTING.md says why -d)
 jac run daemon       # serve the daemon locally
 jac run cli -- version
 jac run desktop      # first run provisions WebKitGTK build dependencies
