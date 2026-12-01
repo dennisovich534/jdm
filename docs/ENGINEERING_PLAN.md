@@ -203,7 +203,7 @@ Why each Jaseci piece:
 |---|---|---|
 | Daemon API | `service` app; `def:protect`/`walker:protect` become HTTP endpoints | typed endpoints and Swagger at `/docs` for free |
 | Live progress | streaming endpoints (a reported generator becomes SSE frames) | one push channel for the UI, no polling |
-| State model | nodes and edges (`Download`, `Segment`, `Queue`, `Category`, `SiteLogin`) persisted from `root` | the domain is a graph: queues contain downloads, categories own them, grabber projects spawn trees of links |
+| State model | nodes and edges (`Download`, `Queue`, `Category`, `SiteLogin`) persisted from `root`; segment offsets are a field on `Download`, not nodes (ADR-0003) | the domain is a graph: queues contain downloads, categories own them, grabber projects spawn trees of links |
 | Queue/scheduler logic | walkers traversing the queue graph | "start the next N eligible downloads in queue Q" is a traversal |
 | Desktop UI | `desktop` app kind: Jac client components (React) in WebKitGTK, one native binary | one language for UI and server; no Electron |
 | OS integration | `@jac/desktop` plugins: `dialog`, `notification`, `fs`, `clipboard`, `path` | folder pickers, notifications, clipboard monitoring |
@@ -216,7 +216,7 @@ Write one short ADR (`docs/adr/NNNN-title.md`: Context, Decision, Consequences) 
 
 1. **ADR-0001:** daemon + thin clients rather than an engine embedded in the desktop app. The desktop kind's default `backend = "embedded"` runs the server only while the window is open, which breaks scheduling and browser capture. The desktop app instead points `[desktop] backend` at the daemon's loopback URL.
 2. **ADR-0002:** HTTP client library. Candidates: `httpx` (async, HTTP/2) vs `aiohttp`. Decide with the Spike S1 benchmark.
-3. **ADR-0003:** persistence strategy. Durable state (downloads, queues, settings) lives in the Jac graph. Hot progress counters are kept in memory and checkpointed every ~2 s, never written per chunk. Decide with Spike S2.
+3. **ADR-0003:** persistence strategy. Durable state (downloads, queues, settings) lives in the Jac graph. Hot progress counters are kept in memory and checkpointed every ~2 s, never written per chunk. Decided with Spike S2: segment offsets live on the `Download` node, and the daemon keeps its own Postgres folder (`JAC_PG_HOME`).
 4. **ADR-0004:** IPC security model: loopback-only bind, per-install random token, and browser handoff through a native messaging host (no open port for web pages to probe).
 5. **ADR-0005:** credentials go in the Secret Service (GNOME Keyring/KWallet via the `keyring` library), never in the graph or config files.
 6. **ADR-0006:** media extraction delegates to `yt-dlp` as a library dependency rather than reimplementing site extractors.
@@ -230,7 +230,7 @@ idm/
 ├── jac.toml                 # workspace: [apps.daemon], [apps.desktop], [apps.cli]
 ├── jac.lock
 ├── core/                    # shared domain code, no UI
-│   ├── model/               # node/edge declarations (Download, Segment, Queue…)
+│   ├── model/               # node/edge declarations (Download, Queue, Category…)
 │   ├── engine/              # segmenter, range fetcher, writer, retry policy
 │   ├── protocols/           # http, ftp, media (yt-dlp adapter)
 │   ├── scheduler/
