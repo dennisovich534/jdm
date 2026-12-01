@@ -7,5 +7,6 @@ the rest are still "proposed" and are settled phase by phase.
 | ADR | Decision | Status |
 | --- | --- | --- |
 | [0001](0001-daemon-and-thin-clients.md) | A background daemon owns every download; the desktop app, CLI and extension are thin clients | Accepted |
+| [0002](0002-http-client-aiohttp.md) | The engine uses aiohttp for HTTP (spike S1) | Accepted |
 | [0017](0017-shared-jac-issue-log.md) | Jac issues go in the shared jac-issues log | Accepted |
 | [0019](0019-mit-license.md) | MIT license | Accepted |
