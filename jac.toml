@@ -3,7 +3,7 @@ name = "jdm"
 version = "0.1.0"
 description = "JDM: a Linux download manager built on the Jaseci stack"
 license = "MIT"
-jac-version = "==0.40.2"
+jac-version = "==0.40.3"
 default-app = "daemon"
 
 [dependencies]
