@@ -14,7 +14,7 @@ concurrency:
 
 env:
   # Keep in step with [project] jac-version in jac.toml. Upgrades land in their own PR.
-  JAC_VERSION: "0.40.2"
+  JAC_VERSION: "0.40.3"
 
 jobs:
   jac:
