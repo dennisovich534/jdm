@@ -23,3 +23,7 @@ same API.
 - Two processes to install and keep in step: packaging must ship and enable the systemd unit.
 - The API must be protected even on loopback, since any web page can send requests to localhost
   (decision D7, still to be settled).
+- Spike S3 (2026-12-02) confirmed the shape: the desktop window built, launched and streamed live
+  progress from a separate daemon. Until upstream fixes JI-069 (the CORS preflight rejects the
+  `X-Jac-Endpoint` header), the daemon's `jac.toml` sets that header through
+  `[environments.response.headers]`; see the [S3 write-up](../spikes/S3-desktop-shell.md).
