@@ -82,7 +82,7 @@ host was the same process throughout.
   pre-grant the permission. This needs a product decision (PRD, browser section).
 - **Cold start stays slow while the host runs on the Jac runtime.** It only affects links caught
   in the first seconds after the browser opens, or after the host restarts, and those links
-  queue rather than get lost. A host built ahead of time is blocked by a Jac candidate (below).
+  queue rather than get lost. A host built ahead of time is blocked by JI-072 (below); pinning the entry to `server` works around it.
   Writing the host in another language would need an ADR; not proposed yet.
 - **Signing in:** the host reads a username and password from `~/.config/jdm-s4` and calls
   `/user/login`. The real design belongs to ADR-0004 (per-install token, decision D7), which
@@ -100,13 +100,17 @@ host was the same process throughout.
 
 ## Jac issues found
 
-- No new confirmed Jac issues. JI-071 (`def:protect` compiled into the browser) does not affect
-  this setup: the daemon has no client code, and its module has a Python import.
-- Candidates (logged 2026-12-03, need their own repros):
-  - `jac build` on a `kind = "cli"` app always tries a native binary and aborts when that fails,
-    even with `--no-native`, so the host can't be built ahead of time (High if confirmed).
+- **JI-072** (High, reported as [jaseci-labs/jac#11134](https://github.com/jaseci-labs/jac/issues/11134)):
+  `jac build` compiles an app's entry to native whenever a quick scan allows it, and aborts the
+  whole build when that compile fails, so the host can't be packaged as a `.jab` or a binary.
+  `--no-native` doesn't help. Workaround: `[placement.pins] "main" = "server"`.
+- JI-071 (`def:protect` compiled into the browser) does not affect this setup: the daemon has no
+  client code, and its module has a Python import.
+- Candidates (Low, logged):
   - With registration and the admin portal off, there is no supported way to create a user
-    (Low).
+    (confirmed 2026-12-12). ADR-0004 works around it at first run.
+  - A dangling symlink in the project, here a Firefox profile lock left in the spike folder,
+    makes `jac build` crash with a Python traceback.
 - The daemon's keep-alive timeout is documented (`[serve.timeouts] keepalive`); not a Jac issue.
 
 ## Reproduce
