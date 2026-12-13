@@ -27,3 +27,8 @@ same API.
   progress from a separate daemon. Until upstream fixes JI-069 (the CORS preflight rejects the
   `X-Jac-Endpoint` header), the daemon's `jac.toml` sets that header through
   `[environments.response.headers]`; see the [S3 write-up](../spikes/S3-desktop-shell.md).
+- Spike S4 (2026-12-12) confirmed the extension path: with the native host started when the
+  browser starts, links reached the daemon in 57-294 ms on Chrome and Firefox. The host must stay
+  connected (a cold start costs 1.4-2 s), the extension cancels the browser's download only after
+  the daemon acknowledges the link, and Ubuntu's Firefox snap asks the user before it starts the
+  host; see the [S4 write-up](../spikes/S4-browser-handoff.md).
